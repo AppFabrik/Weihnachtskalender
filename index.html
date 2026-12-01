@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="theme-color" content="#0b1d26">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Taxi Pfeiffer">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <title>Adventskalender 2026 – Taxi Pfeiffer Blankenburg</title>
+  <meta name="description" content="24 Türchen voller Weihnachtsvorfreude, Tipps und kleiner Überraschungen von Taxi Pfeiffer." />
+  <style>
+    :root {
+      --bg-dark: #0b1d26;
+      --bg-mid: #132f3d;
+      --card-red: #9e1b24;
+      --card-red-dark: #751118;
+      --card-green: #1b5e3a;
+      --card-green-dark: #124228;
+      --gold: #f4c95d;
+      --gold-soft: #fae39c;
+      --cream: #fffaf0;
+      --text-dark: #1f2933;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1b4353 0%, var(--bg-dark) 75%);
+      color: var(--cream);
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.55;
+    }
+
+    /* Schneeflocken */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.75);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 100px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 20px 16px 28px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(244, 201, 93, 0.3);
+      border-radius: 20px;
+      backdrop-filter: blur(6px);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(244, 201, 93, 0.18);
+      color: var(--gold-soft);
+      border: 1px solid rgba(244, 201, 93, 0.45);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: clamp(1.65rem, 4vw, 2.4rem);
+      color: var(--gold);
+      margin-bottom: 8px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    header p {
+      max-width: 640px;
+      margin: 0 auto;
+      color: #e6eef2;
+      font-size: 1rem;
+    }
+
+    .status-bar {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--gold-soft);
+      font-weight: 500;
+    }
+
+
+    /* Weihnachts-PFIFFI im Kopfbereich */
+    .pfiffi-welcome {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(190px, 34%);
+      align-items: center;
+      gap: 18px;
+      margin: 0 0 24px;
+      padding: 18px 22px;
+      border: 1px solid rgba(244, 201, 93, 0.38);
+      border-radius: 20px;
+      background: linear-gradient(120deg, rgba(255,255,255,0.10), rgba(8,28,37,0.62));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .pfiffi-welcome-copy { padding: 8px 4px; }
+    .pfiffi-kicker {
+      display: inline-block;
+      margin-bottom: 7px;
+      color: var(--gold-soft);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .pfiffi-welcome h2 {
+      color: var(--gold);
+      font-size: clamp(1.25rem, 3.2vw, 1.8rem);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .pfiffi-welcome p { color: #e6eef2; max-width: 560px; }
+    .pfiffi-welcome-image {
+      display: block;
+      width: 100%;
+      max-height: 250px;
+      object-fit: contain;
+      object-position: center bottom;
+      border-radius: 0;
+      border: 0;
+      box-shadow: none;
+    }
+    @media (max-width: 560px) {
+      .pfiffi-welcome {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 16px;
+        gap: 12px;
+      }
+      .pfiffi-welcome-image {
+        width: min(100%, 310px);
+        max-height: 270px;
+        margin: 0 auto;
+        object-position: center bottom;
+      }
+    }
+
+    /* Kalender Grid */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .calendar-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .calendar-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .door {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      border: 2px solid rgba(244, 201, 93, 0.55);
+      background: linear-gradient(145deg, var(--card-red), var(--card-red-dark));
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      padding: 10px;
+      text-align: center;
+      user-select: none;
+    }
+
+    .door:nth-child(even) {
+      background: linear-gradient(145deg, var(--card-green), var(--card-green-dark));
+    }
+
+    .door.special {
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 18px rgba(244, 201, 93, 0.35);
+    }
+
+    .door:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: #fff;
+    }
+
+    .door.locked {
+      opacity: 0.72;
+      filter: grayscale(0.25);
+    }
+
+    .door.today {
+      animation: pulseGold 2.2s infinite;
+      border-color: #fff;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 201, 93, 0.65); }
+      50% { box-shadow: 0 0 0 10px rgba(244, 201, 93, 0); }
+    }
+
+    .door-number {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .door-icon {
+      font-size: 1.35rem;
+      margin-top: 6px;
+    }
+
+    .door-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 0.75rem;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: var(--gold-soft);
+    }
+
+    .door.opened {
+      background: linear-gradient(145deg, #243b47, #16262e);
+      border-color: rgba(244, 201, 93, 0.35);
+    }
+
+    /* Toast Hinweis */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: #1f2933;
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      z-index: 50;
+      transition: transform 0.3s ease;
+      max-width: 92vw;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 14, 20, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal {
+      background: var(--cream);
+      color: var(--text-dark);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, var(--card-red), var(--card-red-dark));
+      color: var(--cream);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.25rem;
+      color: var(--gold);
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .modal-body {
+      padding: 22px;
+    }
+
+    .modal-emoji {
+      font-size: 2.6rem;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--card-red-dark);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-text {
+      font-size: 1.02rem;
+      color: #2d3748;
+      white-space: pre-line;
+      margin-bottom: 16px;
+    }
+
+    .highlight-box {
+      background: #fff3cd;
+      border-left: 4px solid #d97706;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      color: #5c3c00;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-call {
+      background: var(--card-green);
+      color: #fff;
+    }
+
+    .btn-share {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 38px;
+      padding: 20px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: #d8e4ea;
+      position: relative;
+      z-index: 5;
+    }
+
+    footer a {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 10px 18px;
+      background: var(--card-green);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      opacity: 0.92;
+    }
+
+    .preview-wrap {
+      margin-top: 16px;
+    }
+
+    .preview-toggle {
+      display: inline-block;
+      background: rgba(244, 201, 93, 0.16);
+      border: 1px solid rgba(244, 201, 93, 0.55);
+      color: var(--gold-soft);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .preview-toggle:hover {
+      background: rgba(244, 201, 93, 0.26);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="snow-container" id="snowContainer" aria-hidden="true"></div>
+
+  <div class="wrapper">
+    <header>
+      <div class="badge">🎄 Online-Adventskalender 2026</div>
+      <h1>Taxi Pfeiffer – Sicher durch die Adventszeit</h1>
+      <p>Jeden Tag im Dezember öffnet sich hier ein neues Türchen mit weihnachtlichen Grüßen, Einblicken in unseren Alltag, nützlichen Tipps und kleinen Überraschungen.</p>
+      <div class="status-bar" id="statusBar">Lade Kalender...</div>
+    </header>
+
+    <section class="pfiffi-welcome" aria-label="Weihnachtlicher Gruß von PFIFFI">
+      <div class="pfiffi-welcome-copy">
+        <span class="pfiffi-kicker">Ein Weihnachtsgruß von PFIFFI</span>
+        <h2>Ho, ho, ho – schön, dass du da bist!</h2>
+        <p>Ich begleite dich durch unseren Taxi-Pfeiffer-Adventskalender. Öffne jeden Tag ein neues Türchen und lass dich überraschen!</p>
+      </div>
+      <img class="pfiffi-welcome-image" src="assets/pfiffi-weihnachten-kalender.png"
+           alt="Unser Weihnachts-PFIFFI im roten Weihnachtsmannkostüm winkt und begrüßt die Besucher" width="900" height="900">
+    </section>
+
+    <main class="calendar-grid" id="calendarGrid" aria-label="Adventskalender Türchen 1 bis 24"></main>
+
+    <footer>
+      <p><strong>Taxi Pfeiffer</strong> – Ihr zuverlässiger Partner für Taxifahrten &amp; Krankenfahrten im Harz.</p>
+      <div>
+        <a href="tel:+493944353291" id="footerPhoneLink">📞 Fahrt bestellen: 03944 353291</a>
+      </div>
+      <div class="preview-wrap">
+        <button type="button" class="preview-toggle" id="previewToggle">
+          🔧 Vorschau-Modus: AUS (nur heutige &amp; vergangene Türchen)
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal für Türchen-Inhalt -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalDayTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalDayTitle">Türchen 1</h2>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Schließen">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-emoji" id="modalEmoji">🎄</div>
+        <div class="modal-title" id="modalTitle">Titel</div>
+        <div class="modal-text" id="modalText">Inhalt</div>
+        <div class="highlight-box" id="modalExtra" style="display:none;"></div>
+        <div class="modal-actions">
+          <a href="tel:+493944353291" class="btn btn-call" id="modalCallBtn">📞 Fahrt bestellen</a>
+          <button type="button" class="btn btn-share" id="modalShareBtn">📲 Türchen teilen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================
+    // EINSTELLUNGEN
+    // =========================================================
+    const CONFIG = {
+      companyName: "Taxi Pfeiffer",
+      phoneDisplay: "03944 353291",
+      phoneHref: "tel:+493944353291",
+      year: 2026
+    };
+
+    // =========================================================
+    // DIE 24 TÜRCHEN (1. bis 24. Dezember)
+    // =========================================================
+    const DOORS = [
+      {
+        day: 1,
+        emoji: "🎄🚕",
+        title: "Der Dezember rollt an!",
+        text: "Das erste Türchen geht auf – und bei uns heißt es im Dezember: Lichterglanz, glatte Straßen und jede Menge Termine.\n\nOb zur Weihnachtsfeier, zum Bummel über den Weihnachtsmarkt oder pünktlich zum Arzttermin: Wir bringen euch sicher ans Ziel.",
+        extra: "Tipp: Speichert euch unseren Adventskalender direkt als Lesezeichen auf dem Handy, damit ihr kein Türchen verpasst!"
+      },
+      {
+        day: 2,
+        emoji: "☕✨",
+        title: "Ein kleiner Spruch für zwischendurch",
+        text: "Wenn draußen der Frost über die Scheiben kriecht und der Kaffee im Becher langsam kalt wird, gilt unser Motto:\n\n„Lieber ein warmes Auto und einen sicheren Fahrer als kalte Füße an der Haltestelle!“\n\nKommt gut durch den Tag!"
+      },
+      {
+        day: 3,
+        emoji: "🩺🚐",
+        title: "Gut zu wissen: Krankenfahrten",
+        text: "Viele fragen uns: „Wie läuft das eigentlich mit einer Krankenfahrt?“\n\nKurz gesagt: Wenn der Arzt eine Verordnung ausstellt und die Krankenkasse zustimmt (oder je nach Regelung), kümmern wir uns um den Rest – egal ob sitzend, im Rollstuhl, im Tragestuhl oder liegend.",
+        extra: "Habt ihr Fragen zur Genehmigung oder Fahrt? Ruft uns einfach an – wir helfen euch gern unkompliziert weiter."
+      },
+      {
+        day: 4,
+        emoji: "👀📋",
+        title: "Blick hinter die Kulissen",
+        text: "Hinter jedem Anruf steckt ein eingespieltes Team: Während draußen die Räder rollen, laufen in der Disposition die Fäden zusammen, damit möglichst jede Fahrt pünktlich und reibungslos klappt.\n\nEin großes Dankeschön an alle, die im Hintergrund den Überblick behalten – und an euch für euer Vertrauen!"
+      },
+      {
+        day: 5,
+        emoji: "👢✨",
+        title: "Vorfreude auf Nikolaus",
+        text: "Die Stiefel stehen geputzt bereit, draußen ist es frisch – und morgen ist schon Nikolaus.\n\nHabt ihr heute Abend schon alles erledigt oder steht noch der letzte Einkauf an? Falls ihr nicht selbst fahren möchtet, sind wir für euch da."
+      },
+      {
+        day: 6,
+        emoji: "🎅🎁",
+        special: true,
+        title: "Fröhlichen Nikolaustag!",
+        text: "Der Nikolaus war da – und wir wünschen euch einen entspannten, gemütlichen Tag mit euren Liebsten!\n\nMöge euer Stiefel heute voll mit kleinen Freuden stecken.",
+        extra: "Schaut auch auf unserer Facebook- oder Instagram-Seite vorbei – dort gibt es heute unseren Nikolaus-Post!"
+      },
+      {
+        day: 7,
+        emoji: "🕯️🕯️",
+        special: true,
+        title: "Gemütlicher 2. Advent",
+        text: "Zweite Kerze an, Tempo rausnehmen und kurz durchatmen. In der Vorweihnachtszeit rennen die Tage oft an uns vorbei.\n\nWir wünschen euch einen ruhigen 2. Advent – und wenn es heute noch irgendwohin gehen soll, fahren wir euch gern."
+      },
+      {
+        day: 8,
+        emoji: "❄️🔧",
+        title: "Winter-Check auf vier Rädern",
+        text: "Wenn die Temperaturen fallen, zählt jedes Detail: gute Winterreifen, klare Sicht, funktionierende Technik und ein wacher Blick auf der Straße.\n\nWir tun alles dafür, dass ihr sicher und entspannt ankommt – egal wie das Harzwetter gerade drauf ist."
+      },
+      {
+        day: 9,
+        emoji: "🥂🚕",
+        title: "Weihnachtsfeier geplant?",
+        text: "Glühwein, festliches Essen, nette Gespräche – und danach? Genau: das Auto einfach stehen lassen und entspannt einsteigen.\n\nPlant eure Rückfahrt gern frühzeitig mit uns, damit alle sicher und gut gelaunt nach Hause kommen."
+      },
+      {
+        day: 10,
+        emoji: "💬❤️",
+        title: "Ein Wort zum Alltag",
+        text: "Unser Job ist mehr als nur von A nach B zu fahren. Manchmal ist es ein freundliches Wort am Morgen, ein bisschen Geduld beim Ein- und Aussteigen oder einfach das gute Gefühl, verlässlich abgeholt zu werden.\n\nGenau das macht für uns den Unterschied."
+      },
+      {
+        day: 11,
+        emoji: "📅🎄",
+        title: "Rechtzeitig an die Feiertage denken",
+        text: "Weihnachten kommt bekanntlich jedes Jahr überraschend schnell – und auch rund um Silvester ist erfahrungsgemäß viel los.\n\nWenn ihr jetzt schon wisst, dass ihr an den Feiertagen oder zum Jahreswechsel eine Fahrt braucht: Meldet euch gern frühzeitig bei uns!"
+      },
+      {
+        day: 12,
+        emoji: "🛍️✨",
+        title: "Samstag in der Adventszeit",
+        text: "Geschenke besorgen, Verwandte besuchen oder einfach einen kleinen Ausflug machen: Heute ist wieder viel Bewegung auf den Straßen.\n\nBleibt gelassen, plant ein paar Minuten Puffer ein – und wenn ihr eine Fahrt braucht, ruft uns einfach an."
+      },
+      {
+        day: 13,
+        emoji: "🕯️🕯️🕯️",
+        special: true,
+        title: "Schon drei Kerzen – 3. Advent!",
+        text: "Der 3. Advent ist da – und Weihnachten rückt spürbar näher.\n\nMacht es euch heute richtig gemütlich und genießt einen schönen, erholsamen Sonntag!"
+      },
+      {
+        day: 14,
+        emoji: "🤝♿",
+        title: "Barrierefrei & mit Herz",
+        text: "Mobilität ist ein Stück Lebensqualität. Ob Rollstuhl, Gehhilfe oder Liegendtransport: Uns ist wichtig, dass sich Fahrgäste und Angehörige gut aufgehoben fühlen – mit Ruhe, Respekt und der passenden Ausstattung."
+      },
+      {
+        day: 15,
+        emoji: "⛰️🎄",
+        title: "Bergfest im Dezember",
+        text: "Die Hälfte des Dezembers liegt hinter uns! Wie läuft eure Vorweihnachtszeit bisher – eher entspannt bei Plätzchen und Lichtern oder schon im Endspurt?\n\nWir halten euch weiter sicher auf Kurs."
+      },
+      {
+        day: 16,
+        emoji: "🌟🚕",
+        title: "Kleiner Gruß zwischendurch",
+        text: "Manchmal braucht es keine großen Worte: Wir wünschen euch einen guten, sicheren Tag – und danken allen, die uns tagtäglich ihr Vertrauen schenken."
+      },
+      {
+        day: 17,
+        emoji: "🌧️❄️",
+        title: "Wenn’s draußen ungemütlich wird",
+        text: "Dunkelheit am Nachmittag, Nieselregen oder Frost – genau dann ist ein zuverlässiger Fahrdienst Gold wert.\n\nKein langes Warten im Kalten, sondern direkt einsteigen und warm ankommen."
+      },
+      {
+        day: 18,
+        emoji: "🙌🚕",
+        title: "Endspurt ins Wochenende",
+        text: "Noch ein paar Tage, dann wird es für viele etwas ruhiger. Wir sind weiter für euch im Einsatz – ob für Termine, Besorgungen oder den sicheren Weg nach Hause."
+      },
+      {
+        day: 19,
+        emoji: "🎁✨",
+        title: "Letzter Advents-Samstag",
+        text: "Der letzte Samstag vor Heiligabend! Falls noch Besorgungen anstehen oder ihr abends noch losmöchtet: Kommt sicher durch den Tag und lasst euch nicht stressen."
+      },
+      {
+        day: 20,
+        emoji: "🕯️🕯️🕯️🕯️",
+        special: true,
+        title: "Alle vier Kerzen leuchten!",
+        text: "Der 4. Advent ist erreicht! Jetzt wird es richtig festlich.\n\nWir wünschen euch einen wunderbaren Sonntag voller Wärme, Vorfreude und guter Momente."
+      },
+      {
+        day: 21,
+        emoji: "⏳🎄",
+        title: "Der Countdown läuft",
+        text: "Nur noch drei Tage bis Heiligabend! Jetzt werden die letzten Päckchen gepackt und die letzten Fahrten geplant.\n\nFalls ihr noch eine Fahrt für die Feiertage abstimmen möchtet, gebt uns gern rechtzeitig Bescheid."
+      },
+      {
+        day: 22,
+        emoji: "☕🎶",
+        title: "Kurz durchatmen im Trubel",
+        text: "Zwischen Einkäufen, Vorbereitungen und Terminen lohnt sich heute eine kleine Pause:\n\nTasse Kaffee oder Tee, kurz hinsetzen und den Weihnachtsstress einfach mal draußen lassen."
+      },
+      {
+        day: 23,
+        emoji: "🌟🚕",
+        title: "Ein Tag vor Heiligabend",
+        text: "Morgen ist es schon so weit! Wir wünschen euch einen entspannten 23. Dezember – und allen, die heute noch unterwegs sind, eine gute und sichere Fahrt."
+      },
+      {
+        day: 24,
+        emoji: "🎄❤️✨",
+        special: true,
+        title: "Frohe Weihnachten!",
+        text: "Das letzte Türchen ist offen – und wir sagen von Herzen Danke für das vergangene Jahr, für jedes nette Gespräch, jedes Vertrauen und jede gemeinsame Fahrt!\n\nWir wünschen euch und euren Familien ein gesegnetes, friedliches Weihnachtsfest, Gesundheit und entspannte Feiertage.",
+        extra: "Auch an den Feiertagen sind wir nach Verfügbarkeit für euch im Einsatz."
+      }
+    ];
+
+    // =========================================================
+    // LOGIK & INITIALISIERUNG
+    // =========================================================
+    const STORAGE_KEY = "taxi_pfeiffer_advent_2026_opened";
+    let previewMode = false;
+    let currentOpenDoor = null;
+
+    // Feste, durchmischte Reihenfolge wie beim echten Adventskalender
+    const DOOR_ORDER = [14, 3, 21, 8, 19, 1, 11, 24, 6, 16, 2, 13, 20, 9, 4, 17, 12, 23, 5, 15, 10, 22, 7, 18];
+
+    const gridEl = document.getElementById("calendarGrid");
+    const statusBarEl = document.getElementById("statusBar");
+    const toastEl = document.getElementById("toast");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const previewToggleBtn = document.getElementById("previewToggle");
+
+    // Telefonnummern & Button-Beschriftung setzen
+    const footerPhoneLink = document.getElementById("footerPhoneLink");
+    const modalCallBtn = document.getElementById("modalCallBtn");
+    footerPhoneLink.href = CONFIG.phoneHref;
+    footerPhoneLink.textContent = `📞 Fahrt bestellen: ${CONFIG.phoneDisplay}`;
+    modalCallBtn.href = CONFIG.phoneHref;
+    modalCallBtn.textContent = "📞 Fahrt bestellen";
+
+    function getOpenedDoors() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveOpenedDoor(day) {
+      const opened = getOpenedDoors();
+      if (!opened.includes(day)) {
+        opened.push(day);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(opened));
+      }
+    }
+
+    function getCurrentAllowedDay() {
+      const now = new Date();
+      const month = now.getMonth(); // 11 = Dezember
+      const date = now.getDate();
+
+      if (previewMode) return 24;
+      if (month === 11) return Math.min(date, 24);
+      return now.getFullYear() > CONFIG.year ? 24 : 0;
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 3000);
+    }
+
+    function renderCalendar() {
+      const allowedDay = getCurrentAllowedDay();
+      const openedDoors = getOpenedDoors();
+
+      if (previewMode) {
+        statusBarEl.textContent = "🔧 Vorschau-Modus aktiv: Alle 24 Türchen können zum Testen geöffnet werden.";
+      } else if (allowedDay >= 1 && allowedDay <= 24) {
+        statusBarEl.textContent = `Heute ist der ${allowedDay}. Dezember – Türchen 1 bis ${allowedDay} sind freigeschaltet!`;
+      } else if (allowedDay === 0) {
+        statusBarEl.textContent = "Ab dem 1. Dezember öffnet sich hier jeden Tag ein neues Türchen.";
+      } else {
+        statusBarEl.textContent = "Alle 24 Türchen sind geöffnet – wir wünschen frohe Festtage!";
+      }
+
+      gridEl.innerHTML = "";
+
+      DOOR_ORDER.forEach(dayNum => {
+        const item = DOORS.find(d => d.day === dayNum);
+        const isUnlocked = dayNum <= allowedDay;
+        const isToday = !previewMode && dayNum === allowedDay;
+        const isOpened = openedDoors.includes(dayNum);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "door";
+        if (item.special) btn.classList.add("special");
+        if (!isUnlocked) btn.classList.add("locked");
+        if (isToday) btn.classList.add("today");
+        if (isOpened && isUnlocked) btn.classList.add("opened");
+
+        btn.setAttribute("aria-label", `Türchen ${dayNum}${isUnlocked ? " öffnen" : " noch verschlossen"}`);
+
+        let tagText = "";
+        if (isToday) tagText = "Heute";
+        else if (isOpened && isUnlocked) tagText = "Offen";
+        else if (!isUnlocked) tagText = "🔒";
+
+        btn.innerHTML = `
+          ${tagText ? `<span class="door-tag">${tagText}</span>` : ""}
+          <span class="door-number">${dayNum}</span>
+          <span class="door-icon">${isUnlocked ? (isOpened ? item.emoji.split(" ")[0] : "🎁") : "❄️"}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          if (!isUnlocked) {
+            showToast(`Geduld! Türchen ${dayNum} öffnet sich erst am ${dayNum}. Dezember. 🎄`);
+            return;
+          }
+          openDoorModal(item);
+        });
+
+        gridEl.appendChild(btn);
+      });
+    }
+
+    function openDoorModal(item) {
+      currentOpenDoor = item;
+      saveOpenedDoor(item.day);
+      renderCalendar();
+
+      document.getElementById("modalDayTitle").textContent = `Türchen ${item.day} – ${item.day}. Dezember`;
+      document.getElementById("modalEmoji").textContent = item.emoji;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalText").textContent = item.text;
+
+      const extraEl = document.getElementById("modalExtra");
+      if (item.extra) {
+        extraEl.textContent = item.extra;
+        extraEl.style.display = "block";
+      } else {
+        extraEl.style.display = "none";
+      }
+
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // Teilen-Button
+    document.getElementById("modalShareBtn").addEventListener("click", async () => {
+      if (!currentOpenDoor) return;
+      const shareText = `🎄 Türchen ${currentOpenDoor.day} im Adventskalender von ${CONFIG.companyName}: „${currentOpenDoor.title}“`;
+      const shareUrl = window.location.href;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `${CONFIG.companyName} Adventskalender`, text: shareText, url: shareUrl });
+        } catch {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(`${shareText} – ${shareUrl}`);
+          showToast("Link & Spruch in die Zwischenablage kopiert!");
+        } catch {
+          showToast("Teilen auf diesem Gerät leider nicht unterstützt.");
+        }
+      }
+    });
+
+    // Vorschau-Modus umschalten
+    previewToggleBtn.addEventListener("click", () => {
+      previewMode = !previewMode;
+      previewToggleBtn.textContent = previewMode
+        ? "🔧 Vorschau-Modus: AN (alle Türchen freigeschaltet)"
+        : "🔧 Vorschau-Modus: AUS (nur heutige & vergangene Türchen)";
+      renderCalendar();
+    });
+
+    // Schneeflocken erzeugen
+    function createSnow() {
+      const container = document.getElementById("snowContainer");
+      const flakes = ["❄", "❅", "❆", "•"];
+      for (let i = 0; i < 28; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = flakes[i % flakes.length];
+        flake.style.left = Math.random() * 100 + "vw";
+        flake.style.fontSize = (10 + Math.random() * 12) + "px";
+        flake.style.animationDuration = (7 + Math.random() * 10) + "s";
+        flake.style.animationDelay = (-Math.random() * 15) + "s";
+        container.appendChild(flake);
+      }
+    }
+
+    createSnow();
+    renderCalendar();
+
+    // PWA: Service Worker registriert Offline-Unterstützung.
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+          console.warn("Service Worker konnte nicht registriert werden:", error);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

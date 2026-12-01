@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "Taxi Pfeiffer – Online-Adventskalender 2026",
+  "short_name": "Taxi Pfeiffer",
+  "description": "24 Türchen voller Weihnachtsvorfreude – begleitet von unserem winkenden Weihnachts-PFIFFI.",
+  "lang": "de-DE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1d26",
+  "theme_color": "#0b1d26",
+  "categories": [
+    "lifestyle",
+    "travel"
+  ],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
