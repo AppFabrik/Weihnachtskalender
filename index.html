@@ -3,16 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <meta name="theme-color" content="#0b1d26">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Taxi Pfeiffer">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
-  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-
   <title>Adventskalender 2026 – Taxi Pfeiffer Blankenburg</title>
   <meta name="description" content="24 Türchen voller Weihnachtsvorfreude, Tipps und kleiner Überraschungen von Taxi Pfeiffer." />
   <style>
@@ -124,63 +114,6 @@
       font-size: 0.9rem;
       color: var(--gold-soft);
       font-weight: 500;
-    }
-
-
-    /* Weihnachts-PFIFFI im Kopfbereich */
-    .pfiffi-welcome {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(190px, 34%);
-      align-items: center;
-      gap: 18px;
-      margin: 0 0 24px;
-      padding: 18px 22px;
-      border: 1px solid rgba(244, 201, 93, 0.38);
-      border-radius: 20px;
-      background: linear-gradient(120deg, rgba(255,255,255,0.10), rgba(8,28,37,0.62));
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .pfiffi-welcome-copy { padding: 8px 4px; }
-    .pfiffi-kicker {
-      display: inline-block;
-      margin-bottom: 7px;
-      color: var(--gold-soft);
-      font-size: .82rem;
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-    .pfiffi-welcome h2 {
-      color: var(--gold);
-      font-size: clamp(1.25rem, 3.2vw, 1.8rem);
-      line-height: 1.2;
-      margin-bottom: 8px;
-    }
-    .pfiffi-welcome p { color: #e6eef2; max-width: 560px; }
-    .pfiffi-welcome-image {
-      display: block;
-      width: 100%;
-      max-height: 250px;
-      object-fit: contain;
-      object-position: center bottom;
-      border-radius: 0;
-      border: 0;
-      box-shadow: none;
-    }
-    @media (max-width: 560px) {
-      .pfiffi-welcome {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 16px;
-        gap: 12px;
-      }
-      .pfiffi-welcome-image {
-        width: min(100%, 310px);
-        max-height: 270px;
-        margin: 0 auto;
-        object-position: center bottom;
-      }
     }
 
     /* Kalender Grid */
@@ -507,16 +440,6 @@
       <p>Jeden Tag im Dezember öffnet sich hier ein neues Türchen mit weihnachtlichen Grüßen, Einblicken in unseren Alltag, nützlichen Tipps und kleinen Überraschungen.</p>
       <div class="status-bar" id="statusBar">Lade Kalender...</div>
     </header>
-
-    <section class="pfiffi-welcome" aria-label="Weihnachtlicher Gruß von PFIFFI">
-      <div class="pfiffi-welcome-copy">
-        <span class="pfiffi-kicker">Ein Weihnachtsgruß von PFIFFI</span>
-        <h2>Ho, ho, ho – schön, dass du da bist!</h2>
-        <p>Ich begleite dich durch unseren Taxi-Pfeiffer-Adventskalender. Öffne jeden Tag ein neues Türchen und lass dich überraschen!</p>
-      </div>
-      <img class="pfiffi-welcome-image" src="assets/pfiffi-weihnachten-kalender.png"
-           alt="Unser Weihnachts-PFIFFI im roten Weihnachtsmannkostüm winkt und begrüßt die Besucher" width="900" height="900">
-    </section>
 
     <main class="calendar-grid" id="calendarGrid" aria-label="Adventskalender Türchen 1 bis 24"></main>
 
@@ -919,15 +842,6 @@
 
     createSnow();
     renderCalendar();
-
-    // PWA: Service Worker registriert Offline-Unterstützung.
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js").catch((error) => {
-          console.warn("Service Worker konnte nicht registriert werden:", error);
-        });
-      });
-    }
   </script>
 </body>
 </html>
